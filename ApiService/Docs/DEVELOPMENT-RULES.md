@@ -22,6 +22,27 @@ Todo cambio nuevo debe respetar este estandar. Si una implementacion necesita ap
 - EF Core SQLite como persistencia local de desarrollo.
 - Inyeccion de dependencias nativa de ASP.NET Core.
 
+## Comandos Para Levantar el Proyecto
+
+Desde la raiz del repositorio:
+
+```bash
+cd ApiService
+dotnet restore
+dotnet run --launch-profile http
+```
+
+Con el perfil `http`, la API queda disponible en `http://localhost:5281` y Swagger en `http://localhost:5281/swagger`.
+
+Si se necesita levantar tambien HTTPS:
+
+```bash
+cd ApiService
+dotnet run --launch-profile https
+```
+
+Con el perfil `https`, la API queda disponible en `https://localhost:7154` y `http://localhost:5281`.
+
 ## Estructura Actual y Objetivo
 
 ```text

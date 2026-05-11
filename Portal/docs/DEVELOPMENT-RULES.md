@@ -22,6 +22,32 @@ Este documento define las reglas de desarrollo para CambioYa, un portal de cotiz
 - Tailwind CSS y componentes UI estilo shadcn/Radix.
 - Lucide React para iconos.
 
+## Comandos Para Levantar el Proyecto
+
+Desde la raiz del repositorio:
+
+```bash
+cd Portal
+npm install
+npm run dev
+```
+
+El portal queda disponible por defecto en la URL que informe Vite, normalmente `http://localhost:5173`.
+
+Para levantar una build local de produccion:
+
+```bash
+cd Portal
+npm run build
+npm run preview
+```
+
+El portal consume la API desde `VITE_API_BASE_URL`. Para desarrollo local, usar como referencia `.env.example`:
+
+```bash
+VITE_API_BASE_URL=http://localhost:5281/api
+```
+
 ## Estructura Objetivo de Carpetas
 
 ```text
