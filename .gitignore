@@ -1,0 +1,101 @@
+# =========================
+# Environment variables
+# =========================
+.env
+*.env
+*.local
+
+# =========================
+# Logs
+# =========================
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+debug.log
+msbuild.log
+msbuild.err
+msbuild.wrn
+
+# =========================
+# Node.js
+# =========================
+node_modules/
+dist/
+dist-ssr/
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
+
+# =========================
+# Build / Publish
+# =========================
+build/
+bld/
+publish/
+uploads/
+
+[Dd]ebug/
+[Dd]ebugPublic/
+[Rr]elease/
+[Rr]eleases/
+
+[Bb]in/
+[Oo]bj/
+
+x64/
+x86/
+
+# =========================
+# Visual Studio / .NET
+# =========================
+.vs/
+
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.sln.docstates
+*.sln.docstates
+
+*.ntvs*
+*.njsproj
+*.sln
+
+project.lock.json
+
+# =========================
+# Visual Studio Code
+# =========================
+.vscode/*
+!.vscode/extensions.json
+
+# Si querés ignorar toda la carpeta .vscode, usá esto en vez de lo anterior:
+# .vscode/
+
+# =========================
+# JetBrains IDEs
+# =========================
+.idea/
+
+# =========================
+# OS files
+# =========================
+.DS_Store
+Thumbs.db
+
+# =========================
+# Temporary / swap files
+# =========================
+*.swp
+*.sw?
+*.*~
+*.pyc
+
+# =========================
+# Cloud SQL Proxy
+# =========================
+cloud_sql_proxy*
