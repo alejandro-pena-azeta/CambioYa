@@ -21,15 +21,37 @@ interface CurrencyRatesTableProps {
 
 type RefreshStatus = "idle" | "loading" | "success" | "error";
 
-const moneyFormatter = new Intl.NumberFormat("es-PY", {
-  minimumFractionDigits: 2,
-  maximumFractionDigits: 6,
-});
-
 const dateFormatter = new Intl.DateTimeFormat("es-PY", {
   dateStyle: "short",
   timeStyle: "short",
 });
+
+function getRateFractionDigits(rate: number) {
+  if (rate >= 1) {
+    return 3;
+  }
+
+  const firstNonZeroDecimalIndex = Math.ceil(-Math.log10(rate));
+
+  return Math.max(3, firstNonZeroDecimalIndex + 2);
+}
+
+function getDisplayRate(rate: number) {
+  if (!Number.isFinite(rate) || rate <= 0) {
+    return null;
+  }
+
+  return 1 / rate;
+}
+
+function formatRate(rate: number) {
+  const fractionDigits = getRateFractionDigits(rate);
+
+  return new Intl.NumberFormat("es-PY", {
+    minimumFractionDigits: fractionDigits,
+    maximumFractionDigits: fractionDigits,
+  }).format(rate);
+}
 
 export function CurrencyRatesTable({
   rates,
@@ -225,7 +247,7 @@ export function CurrencyRatesTable({
           <thead className="bg-zinc-100 text-left text-xs font-semibold uppercase text-zinc-600">
             <tr>
               <th className="px-4 py-3">Moneda</th>
-              <th className="px-4 py-3 text-right">Tasa</th>
+              <th className="px-4 py-3 text-right">Cotización</th>
             </tr>
             <tr className="bg-zinc-50">
               <th className="px-4 py-2" colSpan={2}>
@@ -286,15 +308,21 @@ export function CurrencyRatesTable({
               </tr>
             ) : null}
 
-            {visibleEntries.map(([code, rate]) => (
-              <tr key={code} className="hover:bg-zinc-50">
-                <td className="px-4 py-3">
-                  <div className="font-medium text-zinc-950">{code}</div>
-                  <div className="text-xs text-zinc-500">{rates?.baseCode ?? baseCurrency}</div>
-                </td>
-                <td className="px-4 py-3 text-right font-medium">{moneyFormatter.format(rate)}</td>
-              </tr>
-            ))}
+            {visibleEntries.map(([code, rate]) => {
+              const displayRate = getDisplayRate(rate);
+
+              return (
+                <tr key={code} className="hover:bg-zinc-50">
+                  <td className="px-4 py-3">
+                    <div className="font-medium text-zinc-950">{code}</div>
+                    <div className="text-xs text-zinc-500">{rates?.baseCode ?? baseCurrency}</div>
+                  </td>
+                  <td className="px-4 py-3 text-right font-medium">
+                    {displayRate === null ? "Sin tasa" : formatRate(displayRate)}
+                  </td>
+                </tr>
+              );
+            })}
           </tbody>
         </table>
       </div>

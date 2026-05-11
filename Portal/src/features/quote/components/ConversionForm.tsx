@@ -51,14 +51,9 @@ export function ConversionForm({
   return (
     <section className="rounded-md border border-zinc-200 bg-white shadow-sm">
       <div className="border-b border-zinc-200 bg-[#fffaf9] px-5 py-4">
-        <div className="flex items-center justify-between gap-3">
-          <div>
-            <h2 className="text-lg font-semibold text-zinc-950">Conversión</h2>
-            <p className="mt-1 text-sm text-zinc-500">Calcula y guarda la cotización automáticamente.</p>
-          </div>
-          <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#fff5f5] text-[#ff5a5f]">
-            <Repeat2 className="h-5 w-5" aria-hidden="true" />
-          </div>
+        <div>
+          <h2 className="text-lg font-semibold text-zinc-950">Conversión</h2>
+          <p className="mt-1 text-sm text-zinc-500">Calcula y guarda la cotización automáticamente.</p>
         </div>
       </div>
 
