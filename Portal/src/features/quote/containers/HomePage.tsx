@@ -9,7 +9,6 @@ import type { ConversionResult } from "@/features/quote/types";
 
 export function HomePage() {
   const [baseCurrency, setBaseCurrency] = useState("PYG");
-  const [rateSearch, setRateSearch] = useState("");
   const [ratePageSize, setRatePageSize] = useState(10);
   const [ratePage, setRatePage] = useState(1);
   const ratesQuery = useCurrencyRates(baseCurrency);
@@ -59,15 +58,10 @@ export function HomePage() {
           currencyOptions={currencyOptionsQuery.data ?? []}
           isCurrencyOptionsLoading={currencyOptionsQuery.isLoading}
           isCurrencyOptionsError={currencyOptionsQuery.isError}
-          searchValue={rateSearch}
           pageSize={ratePageSize}
           currentPage={ratePage}
           onBaseCurrencyChange={(value) => {
             setBaseCurrency(value);
-            setRatePage(1);
-          }}
-          onSearchChange={(value) => {
-            setRateSearch(value);
             setRatePage(1);
           }}
           onPageSizeChange={(value) => {

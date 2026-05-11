@@ -102,16 +102,18 @@ export function SearchableCurrencySelect({
           type="button"
           onClick={handleToggle}
           disabled={selectDisabled}
-          className="flex h-10 w-full items-center justify-between gap-3 rounded-md border border-zinc-300 bg-white px-3 text-left text-sm outline-none transition hover:bg-zinc-50 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-100 disabled:cursor-not-allowed disabled:bg-zinc-100"
+          className="flex h-10 w-full items-center justify-between gap-3 rounded-md border border-zinc-300 bg-white px-3 text-left text-sm outline-none transition hover:bg-zinc-50 focus:border-[#ff5a5f] focus:ring-2 focus:ring-[#ffe5e6] disabled:cursor-not-allowed disabled:bg-zinc-100"
           aria-haspopup="listbox"
           aria-expanded={isOpen}
         >
-          <span className={selectedOption ? "text-zinc-900" : "text-zinc-400"}>{displayValue}</span>
+          <span className={selectedOption ? "truncate text-zinc-900" : "text-zinc-400"}>
+            {displayValue}
+          </span>
           <ChevronDown className="h-4 w-4 shrink-0 text-zinc-500" aria-hidden="true" />
         </button>
 
         {isOpen ? (
-          <div className="absolute z-20 mt-2 w-full rounded-md border border-zinc-200 bg-white shadow-lg">
+          <div className="absolute z-50 mt-2 w-full rounded-md border border-zinc-200 bg-white shadow-lg">
             <div className="border-b border-zinc-100 p-2">
               <label className="flex items-center gap-2 rounded-md border border-zinc-300 bg-white px-3 py-2">
                 <Search className="h-4 w-4 shrink-0 text-zinc-400" aria-hidden="true" />
@@ -149,7 +151,7 @@ export function SearchableCurrencySelect({
                       key={option.code}
                       type="button"
                       onClick={() => handleSelect(option)}
-                      className="flex w-full items-center justify-between gap-3 px-3 py-2 text-left text-sm hover:bg-emerald-50"
+                      className="flex w-full items-center justify-between gap-3 px-3 py-2 text-left text-sm hover:bg-[#fff5f5]"
                       role="option"
                       aria-selected={isSelected}
                     >
@@ -157,7 +159,7 @@ export function SearchableCurrencySelect({
                         <span className="block font-medium text-zinc-950">{option.code}</span>
                         <span className="block truncate text-xs text-zinc-500">{option.name}</span>
                       </span>
-                      {isSelected ? <Check className="h-4 w-4 shrink-0 text-emerald-700" aria-hidden="true" /> : null}
+                      {isSelected ? <Check className="h-4 w-4 shrink-0 text-[#ff5a5f]" aria-hidden="true" /> : null}
                     </button>
                   );
                 })}

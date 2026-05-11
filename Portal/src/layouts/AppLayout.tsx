@@ -1,19 +1,24 @@
 import { Outlet } from "react-router-dom";
-import { RefreshCw } from "lucide-react";
 
 export function AppLayout() {
   return (
-    <div className="min-h-screen bg-zinc-50 text-zinc-950">
-      <header className="border-b border-zinc-200 bg-white">
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
-          <div>
-            <p className="text-sm font-medium text-emerald-700">CambioYa</p>
-            <h1 className="text-2xl font-semibold tracking-normal text-zinc-950">
-              Cotizacion de moneda
-            </h1>
-          </div>
-          <div className="flex h-10 w-10 items-center justify-center rounded-md border border-zinc-200 bg-zinc-50 text-zinc-700">
-            <RefreshCw aria-hidden="true" className="h-5 w-5" />
+    <div className="min-h-screen bg-[#f7f7f5] text-zinc-950">
+      <header className="border-b border-zinc-200/80 bg-white/95 backdrop-blur">
+        <div className="mx-auto max-w-7xl px-4 py-5 sm:px-6 lg:px-8">
+          <div className="flex items-start justify-between gap-4">
+            <div className="max-w-2xl space-y-2">
+              <div className="inline-flex items-center rounded-full border border-[#f1d5d6] bg-[#fff5f5] px-3 py-1 text-xs font-medium text-[#ff5a5f]">
+                CambioYa
+              </div>
+              <div className="space-y-1">
+                <h1 className="text-3xl font-semibold tracking-tight text-zinc-950">
+                  Cotización de moneda
+                </h1>
+                <p className="text-sm leading-6 text-zinc-500">
+                  Consulta cotizaciones, convierte montos y revisa tu historial en un solo lugar.
+                </p>
+              </div>
+            </div>
           </div>
         </div>
       </header>
